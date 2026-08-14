@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Jeti Qazan — Меню | Кызылорда</title>
+  <meta name="description" content="Jeti Qazan — центр плова в Кызылорде. Меню: плов, самса, шашлык, манты и восточная кухня." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3eb;
+      --card: #ffffff;
+      --text: #2c2416;
+      --muted: #8a7a65;
+      --primary: #c45c26;
+      --primary-soft: #f5e6d8;
+      --accent: #d4a017;
+      --border: #e8dfd0;
+      --shadow: 0 4px 20px rgba(44, 36, 22, 0.06);
+      --radius: 16px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 243, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand h1 span { color: var(--primary); }
+    .brand .hours {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .brand .subtitle {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-call {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s;
+      box-shadow: 0 4px 12px rgba(196, 92, 38, 0.25);
+    }
+    .btn-call:hover {
+      background: #a34a1f;
+      transform: translateY(-1px);
+    }
+
+    .btn-ig {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: white;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: all 0.25s;
+    }
+    .btn-ig:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .categories-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 20px 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .categories-wrap::-webkit-scrollbar { display: none; }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      min-width: max-content;
+    }
+
+    .cat-btn {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .cat-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px 80px;
+    }
+
+    .section-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 24px 0 14px;
+      color: var(--text);
+    }
+
+    .recs {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .recs::-webkit-scrollbar { display: none; }
+
+    .rec-card {
+      flex: 0 0 160px;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .rec-card:hover { transform: translateY(-4px); }
+
+    .rec-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+    .rec-card .rec-body {
+      padding: 10px 12px 14px;
+    }
+    .rec-card .rec-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rec-card .rec-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    .menu-section {
+      margin-top: 32px;
+    }
+    .menu-section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dishes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .dish-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s;
+      border: 1px solid transparent;
+    }
+    .dish-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(44, 36, 22, 0.1);
+      border-color: var(--border);
+    }
+
+    .dish-img {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+    }
+    .dish-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .dish-card:hover .dish-img img { transform: scale(1.06); }
+
+    .dish-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .dish-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .dish-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .dish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dish-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .dish-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .dish-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .info-bar {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+    .info-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .info-icon {
+      font-size: 1.4rem;
+      min-width: 28px;
+    }
+    .info-item strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+    .info-item span, .info-item a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .info-item a:hover { color: var(--primary); }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 99;
+    }
+    .float a {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(196, 92, 38, 0.35);
+      transition: transform 0.25s;
+    }
+    .float a:hover { transform: scale(1.08); }
+
+    @media (max-width: 600px) {
+      .dishes { grid-template-columns: 1fr; }
+      .brand h1 { font-size: 1.25rem; }
+      .btn-call span { display: none; }
+      .rec-card { flex: 0 0 140px; }
+    }
+
+    .menu-section.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Jeti <span>Qazan</span></h1>
+        <div class="hours">10:00 – 00:00</div>
+        <div class="subtitle">Центр плова · Кызылорда</div>
+      </div>
+      <div class="header-actions">
+        <a href="https://www.instagram.com/jetiqazan.kzo" target="_blank" class="btn-ig" title="Instagram">📸</a>
+        <a href="tel:+77770047744" class="btn-call">📞 <span>Позвонить</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="categories-wrap">
+    <div class="categories" id="categories">
+      <button class="cat-btn active" data-cat="all">Все</button>
+      <button class="cat-btn" data-cat="plov">🍲 Плов</button>
+      <button class="cat-btn" data-cat="grill">🔥 Шашлык</button>
+      <button class="cat-btn" data-cat="hot">🥟 Горячее</button>
+      <button class="cat-btn" data-cat="bakery">🥙 Самса</button>
+      <button class="cat-btn" data-cat="salads">🥗 Салаты</button>
+      <button class="cat-btn" data-cat="drinks">🍵 Напитки</button>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="section-label">Рекомендации</div>
+    <div class="recs">
+      <a href="#plov" class="rec-card">
+        <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=400" alt="Плов">
+        <div class="rec-body">
+          <div class="rec-name">Плов классический</div>
+          <div class="rec-price">от 2500 ₸</div>
+        </div>
+      </a>
+      <a href="#grill" class="rec-card">
+        <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=400" alt="Шашлык">
+        <div class="rec-body">
+          <div class="rec-name">Шашлык из баранины</div>
+          <div class="rec-price">от 1800 ₸</div>
+        </div>
+      </a>
+      <a href="#bakery" class="rec-card">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=400" alt="Самса">
+        <div class="rec-body">
+          <div class="rec-name">Самса с мясом</div>
+          <div class="rec-price">от 800 ₸</div>
+        </div>
+      </a>
+      <a href="#hot" class="rec-card">
+        <img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54e8?q=80&w=400" alt="Манты">
+        <div class="rec-body">
+          <div class="rec-name">Манты</div>
+          <div class="rec-price">от 1600 ₸</div>
+        </div>
+      </a>
+      <a href="#hot" class="rec-card">
+        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=400" alt="Лагман">
+        <div class="rec-body">
+          <div class="rec-name">Лагман</div>
+          <div class="rec-price">от 2000 ₸</div>
+        </div>
+      </a>
+      <a href="#salads" class="rec-card">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=400" alt="Салат">
+        <div class="rec-body">
+          <div class="rec-name">Ачичук</div>
+          <div class="rec-price">от 900 ₸</div>
+        </div>
+      </a>
+    </div>
+
+    <section class="menu-section" id="plov" data-cat="plov">
+      <div class="menu-section-title">🍲 Плов</div>
+      <div class="dishes">
+        <div class="dish-card">
+          <div class="dish-img">
+            <span class="dish-badge">Хит</span>
+            <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=600" alt="Плов">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Плов классический</div>
+            <div class="dish-desc">Рис, мясо, морковь, лук, зира. Готовится в большом казане по традиционному рецепту.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 2500 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f3?q=80&w=600" alt="Плов в казане">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Плов в казане (на компанию)</div>
+            <div class="dish-desc">Большая порция плова прямо из казана. Идеально для компании от 4 человек.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 12 000 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="grill" data-cat="grill">
+      <div class="menu-section-title">🔥 Шашлык</div>
+      <div class="dishes">
+        <div class="dish-card">
+          <div class="dish-img">
+            <span class="dish-badge">Популярно</span>
+            <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=600" alt="Шашлык">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Шашлык из баранины</div>
+            <div class="dish-desc">Сочная баранина на углях. Подаётся с овощами и соусами.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 1800 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600" alt="Шашлык курица">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Шашлык из курицы</div>
+            <div class="dish-desc">Нежная курица, маринованная в специях, приготовленная на углях.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 1500 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?q=80&w=600" alt="Люля">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Люля-кебаб</div>
+            <div class="dish-desc">Фарш из баранины с луком и специями, приготовленный на мангале.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 1700 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="hot" data-cat="hot">
+      <div class="menu-section-title">🥟 Горячие блюда</div>
+      <div class="dishes">
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1625944525533-473f1a3d54e8?q=80&w=600" alt="Манты">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Манты</div>
+            <div class="dish-desc">Большие сочные манты с мясом. Классика восточной кухни.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 1600 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=600" alt="Лагман">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Лагман</div>
+            <div class="dish-desc">Домашняя лапша с мясом и овощами. Насыщенный вкус и аромат.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 2000 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=600" alt="Шурпа">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Шурпа</div>
+            <div class="dish-desc">Наваристый суп из мяса и овощей. Согревает и насыщает.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 1800 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="bakery" data-cat="bakery">
+      <div class="menu-section-title">🥙 Самса и выпечка</div>
+      <div class="dishes">
+        <div class="dish-card">
+          <div class="dish-img">
+            <span class="dish-badge">Хит</span>
+            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=600" alt="Самса">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Самса с мясом</div>
+            <div class="dish-desc">Хрустящая самса из тандыра с сочной мясной начинкой.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 800 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600" alt="Лепёшки">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Лепёшки из тандыра</div>
+            <div class="dish-desc">Свежие горячие лепёшки, выпеченные в тандыре.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 400 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="salads" data-cat="salads">
+      <div class="menu-section-title">🥗 Салаты и закуски</div>
+      <div class="dishes">
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600" alt="Салат">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Ачичук</div>
+            <div class="dish-desc">Свежие помидоры, лук, зелень. Классическая восточная закуска к плову.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 900 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=600" alt="Салат овощной">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Салат овощной</div>
+            <div class="dish-desc">Свежие овощи сезона с лёгкой заправкой.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 1100 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="drinks" data-cat="drinks">
+      <div class="menu-section-title">🍵 Напитки</div>
+      <div class="dishes">
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?q=80&w=600" alt="Чай">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Чай (чёрный / зелёный)</div>
+            <div class="dish-desc">Ароматный чай в чайнике. Идеально к плову и самсе.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 600 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+        <div class="dish-card">
+          <div class="dish-img">
+            <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?q=80&w=600" alt="Компот">
+          </div>
+          <div class="dish-body">
+            <div class="dish-name">Компот / морс</div>
+            <div class="dish-desc">Домашний компот из сухофруктов или ягодный морс.</div>
+            <div class="dish-footer">
+              <div class="dish-price">от 700 ₸</div>
+              <a href="tel:+77770047744" class="dish-btn">Заказать</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="info-bar">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <strong>Адрес</strong>
+          <span>ул. Хангельдина, 51, Кызылорда</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <strong>Телефон</strong>
+          <a href="tel:+77770047744">+7 777 004 77 44</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <strong>Режим работы</strong>
+          <span>Ежедневно 10:00 – 00:00</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📸</div>
+        <div>
+          <strong>Instagram</strong>
+          <a href="https://www.instagram.com/jetiqazan.kzo" target="_blank">@jetiqazan.kzo</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Jeti Qazan · Центр плова в Кызылорде</p>
+    <p style="margin-top: 6px;">
+      <a href="https://www.instagram.com/jetiqazan.kzo" target="_blank">Instagram</a> · 
+      <a href="tel:+77770047744">+7 777 004 77 44</a>
+    </p>
+  </footer>
+
+  <div class="float">
+    <a href="tel:+77770047744" title="Позвонить">📞</a>
+  </div>
+
+  <script>
+    const catBtns = document.querySelectorAll('.cat-btn');
+    const sections = document.querySelectorAll('.menu-section');
+
+    catBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        catBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cat = btn.dataset.cat;
+
+        sections.forEach(sec => {
+          if (cat === 'all' || sec.dataset.cat === cat) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
